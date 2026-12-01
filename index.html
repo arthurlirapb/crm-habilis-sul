@@ -205,7 +205,8 @@ select.st.r-quitado{background:var(--verde-bg);color:#1F7A44;border-color:var(--
 .rel .sec{page-break-inside:avoid}
 @media print{ body *{visibility:hidden} #mRel,#mRel *{visibility:visible} #mRel{position:static;background:#fff;padding:0;display:block} #mRel .box{box-shadow:none;max-height:none;width:100%;border-radius:0} .rel-bar,#mRel .stripe{display:none!important} #relWrap{padding:0;background:#fff} .rel{box-shadow:none;width:100%;padding:0} }
 /* indicadores */
-nav.tabs button.on[data-tab=ind]{border-color:var(--grafite);background:var(--line2)}
+nav.tabs button[data-tab=ind]{color:var(--magenta);border-color:var(--magenta)}
+nav.tabs button.on[data-tab=ind]{color:#fff;background:var(--magenta);border-color:var(--magenta)}
 .ind .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);cursor:help}
 .kpi .ring{width:84px;height:84px;flex:none}
@@ -294,7 +295,7 @@ nav.tabs button.on[data-tab=ind]{border-color:var(--grafite);background:var(--li
     <button data-tab="novas" title="Leads em andamento (sem contar matrículas efetivadas e desistentes) · total de leads">Novas Matrículas <span class="n pend" id="n-novas">0</span><span class="tot" id="n-novas-tot"></span></button>
     <button data-tab="turmas">Turmas 2027 <span class="n" id="n-turmas">0</span></button>
     <button data-tab="reneg">Renegociação <span class="n" id="n-reneg">0</span></button>
-    <button data-tab="ind" title="Indicadores e gráficos da campanha · o número é a taxa de retenção">Indicadores <span class="n" id="n-ind">—</span></button>
+    <button data-tab="ind" title="Indicadores e gráficos da campanha">Indicadores</button>
   </nav>
 
   <main>
@@ -656,7 +657,6 @@ function render(){
   $('#n-novas').textContent = nvPend; $('#n-novas').classList.toggle('zero', nvPend===0); $('#n-novas-tot').textContent = 'em andamento · '+S.leads.length;
   $('#n-turmas').textContent = S.turmas.length;
   $('#n-reneg').textContent = S.reneg.filter(r=>r.situacao!=='Quitado').length;
-  $('#n-ind').textContent = S.alunos.length ? Math.round(S.alunos.filter(a=>a.rematriculado).length/S.alunos.length*100)+'%' : '—';
   ({rem:renderRem, novas:renderNovas, turmas:renderTurmas, reneg:renderReneg, ind:renderInd})[S.tab]();
 }
 const tile=(v,l,c)=>`<div class="tile ${c||''}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
