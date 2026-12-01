@@ -204,6 +204,52 @@ select.st.r-quitado{background:var(--verde-bg);color:#1F7A44;border-color:var(--
 .rel .foot{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:9.5px;display:flex;justify-content:space-between}
 .rel .sec{page-break-inside:avoid}
 @media print{ body *{visibility:hidden} #mRel,#mRel *{visibility:visible} #mRel{position:static;background:#fff;padding:0;display:block} #mRel .box{box-shadow:none;max-height:none;width:100%;border-radius:0} .rel-bar,#mRel .stripe{display:none!important} #relWrap{padding:0;background:#fff} .rel{box-shadow:none;width:100%;padding:0} }
+/* indicadores */
+nav.tabs button.on[data-tab=ind]{border-color:var(--grafite);background:var(--line2)}
+.ind .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);cursor:help}
+.kpi .ring{width:84px;height:84px;flex:none}
+.kpi .kl{font-family:var(--font-d);font-weight:800;color:var(--grafite);font-size:14px;line-height:1.15}
+.kpi .ks{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.3}
+.kpi .ks b{color:var(--grafite)}
+.ind .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:12px;margin-bottom:12px}
+@media(max-width:560px){.ind .panels{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.panel.wide{grid-column:1/-1}
+.panel h3{font-size:15px;color:var(--grafite);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.panel h3::before{content:"";width:8px;height:18px;border-radius:3px;background:var(--turquesa);flex:none}
+.panel h3.m::before{background:var(--magenta)}.panel h3.y::before{background:var(--amarelo)}.panel h3.r::before{background:var(--vermelho)}.panel h3.g::before{background:var(--grafite)}.panel h3.ok::before{background:var(--verde)}
+.panel h3 small{font-weight:600;color:var(--muted);font-size:12px;margin-left:auto;text-align:right}
+.brow{display:grid;grid-template-columns:150px 1fr 150px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line2)}
+.brow:last-child{border-bottom:none}
+.brow .bl b{font-family:var(--font-d);font-size:13px;color:var(--grafite);display:block}
+.brow .bl small{color:var(--muted);font-size:11px}
+.brow .bv{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;line-height:1.3}
+.brow .bv b{color:var(--grafite);font-family:var(--font-d);font-size:14px}
+.sb{height:16px;border-radius:8px;background:var(--line2);overflow:hidden;display:flex}
+.sb i{height:100%;display:block;min-width:0;transition:width .4s}
+.sb i.over{background:repeating-linear-gradient(45deg,var(--vermelho),var(--vermelho) 4px,#F09A92 4px,#F09A92 8px)}
+.lg{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--muted);font-weight:600}
+.lg span{display:inline-flex;align-items:center;gap:5px}.lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.donut{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.donut svg{width:124px;height:124px;flex:none}
+.donut .dl{display:grid;gap:4px;font-size:12.5px;color:var(--text)}
+.donut .dl span{display:flex;align-items:center;gap:6px}.donut .dl i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}.donut .dl b{font-family:var(--font-d)}.donut .dl small{color:var(--muted)}
+.cols{width:100%;height:auto;display:block}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.mini.c5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.mini.c5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.mini div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.mini .v{font-family:var(--font-d);font-size:20px;font-weight:900;color:var(--grafite);line-height:1}
+.mini .l{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.25}
+.cmp-row{display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2)}
+.cmp-row .bl b{font-family:var(--font-d);font-size:13px;color:var(--grafite);display:block}.cmp-row .bl small{color:var(--muted);font-size:11px}
+.cmp-bars{display:grid;gap:4px}
+.cmp-bar{display:grid;grid-template-columns:56px 1fr 120px;gap:8px;align-items:center;font-size:12px}
+.cmp-bar .u{font-weight:800;font-family:var(--font-d);color:var(--muted)}.cmp-bar .u.me{color:var(--grafite)}
+.cmp-bar .bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}.cmp-bar .bv b{color:var(--grafite);font-family:var(--font-d)}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.4}
+@media(max-width:700px){.brow{grid-template-columns:1fr;gap:4px}.brow .bv{text-align:left}.cmp-row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -248,6 +294,7 @@ select.st.r-quitado{background:var(--verde-bg);color:#1F7A44;border-color:var(--
     <button data-tab="novas" title="Leads em andamento (sem contar matrículas efetivadas e desistentes) · total de leads">Novas Matrículas <span class="n pend" id="n-novas">0</span><span class="tot" id="n-novas-tot"></span></button>
     <button data-tab="turmas">Turmas 2027 <span class="n" id="n-turmas">0</span></button>
     <button data-tab="reneg">Renegociação <span class="n" id="n-reneg">0</span></button>
+    <button data-tab="ind" title="Indicadores e gráficos da campanha · o número é a taxa de retenção">Indicadores <span class="n" id="n-ind">—</span></button>
   </nav>
 
   <main>
@@ -316,6 +363,18 @@ select.st.r-quitado{background:var(--verde-bg);color:#1F7A44;border-color:var(--
       <div class="tbl-wrap"><table id="rg-tbl" data-table="crm_renegociacao"><thead><tr>
         <th>Aluno</th><th>Matrícula</th><th>Série 2026</th><th>Inadimplente desde</th><th>Rematrícula</th><th>Situação</th><th>Valor devido (R$)</th><th>Proposta / acordo</th><th>Observação</th><th>Atualizado por</th>
       </tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ---------- INDICADORES ---------- -->
+    <section class="tab ind" id="tab-ind">
+      <div class="bar" style="align-items:center">
+        <p class="muted" style="margin:0;flex:1;min-width:240px">Indicadores calculados ao vivo a partir das outras abas — atualizam sozinhos sempre que alguém altera um dado no CRM. Passe o mouse sobre um indicador para ver a fórmula.</p>
+        <span class="muted" id="ind-upd" style="font-size:12px"></span>
+        <button class="btn g sm" id="ind-cmp-btn">Comparar Sul × Bessa</button>
+      </div>
+      <div class="kpis" id="ind-kpis"></div>
+      <div class="panels"><div class="panel wide" id="ind-cmp" hidden></div></div>
+      <div class="panels" id="ind-panels"></div>
     </section>
   </main>
 </div>
@@ -409,7 +468,7 @@ const ATEND = ['Graça','Plácido','Arthur'];
 const RENEG = ['Pendente','Em negociação','Acordo firmado','Quitado'];
 const RENEG_CLS = {'Pendente':'r-pendente','Em negociação':'r-negociacao','Acordo firmado':'r-acordo','Quitado':'r-quitado'};
 
-const S = { user:null, alunos:[], leads:[], turmas:[], reneg:[], vagas:{}, tab:'rem', tmSerie:'', dirty:false };
+const S = { user:null, alunos:[], leads:[], turmas:[], reneg:[], vagas:{}, tab:'rem', tmSerie:'', dirty:false, cmp:null, cmpOn:false };
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -482,12 +541,13 @@ $('#pwdForm').addEventListener('submit', async e=>{
 let loadT;
 function scheduleLoad(){ clearTimeout(loadT); loadT=setTimeout(loadAll, 250); }
 async function loadAll(){
-  const [a,l,t,r,cfg] = await Promise.all([
+  const [a,l,t,r,cfg,ind] = await Promise.all([
     sb.from('crm_alunos_2026').select('*'),
     sb.from('crm_leads').select('*'),
     sb.from('crm_turmas_2027').select('*'),
     sb.from('crm_renegociacao').select('*'),
     sb.from('crm_config').select('*').eq('unidade', UNIDADE),
+    sb.rpc('crm_indicadores').then(r=>r, e=>({error:e})),
   ]);
   const err = a.error||l.error||t.error||r.error;
   if(err){ if(/JWT|token|expired|session|401/i.test(err.message)){ clearLocalSession(); showLogin('Sua sessão expirou. Entre novamente.'); } else toast('Erro ao carregar: '+err.message, true); return; }
@@ -497,6 +557,7 @@ async function loadAll(){
   S.turmas = t.data.sort((x,y)=>serieIdx(x.serie)-serieIdx(y.serie) || byNome(x,y));
   S.reneg = r.data;
   if(cfg.data) cfg.data.forEach(c=>S.vagas[c.serie]=c.vagas);
+  if(ind && !ind.error && ind.data) S.cmp = ind.data;
   render();
 }
 function subscribe(){
@@ -560,6 +621,7 @@ function buildStatic(){
   $('#tm-csv').addEventListener('click',()=>csv('turmas_2027', $('#tm-tbl')));
   $('#rg-csv').addEventListener('click',()=>csv('renegociacao', $('#rg-tbl')));
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') $$('.modal').forEach(m=>m.classList.remove('on')); });
+  $('#ind-cmp-btn').addEventListener('click', ()=>{ S.cmpOn=!S.cmpOn; renderCmp(); if(S.cmpOn) $('#ind-cmp').scrollIntoView({behavior:'smooth',block:'nearest'}); });
 }
 
 function onCellChange(e){
@@ -594,7 +656,8 @@ function render(){
   $('#n-novas').textContent = nvPend; $('#n-novas').classList.toggle('zero', nvPend===0); $('#n-novas-tot').textContent = 'em andamento · '+S.leads.length;
   $('#n-turmas').textContent = S.turmas.length;
   $('#n-reneg').textContent = S.reneg.filter(r=>r.situacao!=='Quitado').length;
-  ({rem:renderRem, novas:renderNovas, turmas:renderTurmas, reneg:renderReneg})[S.tab]();
+  $('#n-ind').textContent = S.alunos.length ? Math.round(S.alunos.filter(a=>a.rematriculado).length/S.alunos.length*100)+'%' : '—';
+  ({rem:renderRem, novas:renderNovas, turmas:renderTurmas, reneg:renderReneg, ind:renderInd})[S.tab]();
 }
 const tile=(v,l,c)=>`<div class="tile ${c||''}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
 const ck=(f,on,cls,title)=>`<input type="checkbox" class="ck ${cls}" data-f="${f}" ${on?'checked':''} title="${title||''}">`;
@@ -735,6 +798,119 @@ $('#desForm').addEventListener('submit', async e=>{
   $('#mDes').classList.remove('on');
   await upd('crm_alunos_2026', 'id', f.dataset.id, {desistente:true, desistente_por:S.user.nome, justificativa_desistencia:just});
 });
+
+// ===================== INDICADORES =====================
+// Cores fixas (hex) para os gráficos SVG
+const IC = {ok:'#2E9E5B', ok2:'#7CC59A', bad:'#D6453A', wait:'#FBB033', t:'#52A7B0', t2:'#A9D3D8', m:'#A4378C', g:'#8E8A84', line:'#F1ECE2', graf:'#3B3B3B'};
+// Os cálculos trabalham com "linhas ponderadas" (cada linha tem n). Na própria unidade n=1 por registro;
+// no comparativo, o servidor manda só contagens agrupadas (sem nomes de alunos).
+const sumN=(arr,p)=>(arr||[]).reduce((s,r)=>s+((!p||p(r))?(Number(r.n)||0):0),0);
+const ratio=(a,b)=>b?a/b:null;
+const pc=v=>v===null||v===undefined||isNaN(v)?'—':Math.round(v*100)+'%';
+function unitFromState(){
+  const ativos=S.leads.filter(l=>l.status!=='Matrícula efetivada'&&l.status!=='Desistente');
+  const fech=S.leads.filter(l=>l.fechada_em&&l.primeiro_contato).map(l=>(new Date(l.fechada_em)-new Date(l.primeiro_contato))/86400000).filter(d=>d>=0);
+  return {
+    alunos: S.alunos.map(a=>({serie_2026:a.serie_2026, serie_2027:a.serie_2027, rematriculado:!!a.rematriculado, inadimplente:!!a.inadimplente, desistente:!!a.desistente, n:1})),
+    leads: S.leads.map(l=>({turma_interesse:l.turma_interesse, status:l.status, atendente:l.atendente||'', atendimento_realizado:!!l.atendimento_realizado, visita_realizada:!!l.visita_realizada, proposta_enviada:!!l.proposta_enviada, mes:toLocalInput(l.primeiro_contato).slice(0,7), n:1})),
+    turmas: S.turmas.map(t=>({serie:t.serie, origem:t.origem, docs_ok:docsOk(t)===4, n:1})),
+    reneg: S.reneg.map(r=>({situacao:r.situacao, n:1})),
+    vagas: {...S.vagas},
+    dias_fech: fech.length ? fech.reduce((a,b)=>a+b,0)/fech.length : null,
+    parados: ativos.filter(l=>daysSince(l.atualizado_em)>=14).length,
+  };
+}
+function calcMetrics(U){
+  const A=U.alunos||[], L=U.leads||[], T=U.turmas||[], R=U.reneg||[];
+  const aptos=sumN(A), rem=sumN(A,a=>a.rematriculado), des=sumN(A,a=>a.desistente), inad=sumN(A,a=>a.inadimplente&&!a.desistente), inadNR=sumN(A,a=>a.inadimplente&&!a.desistente&&!a.rematriculado), pend=aptos-rem-des;
+  const porSerie=SERIES.filter(s=>A.some(a=>a.serie_2027===s)).map(s=>{ const g=A.filter(a=>a.serie_2027===s); const tot=sumN(g), r=sumN(g,a=>a.rematriculado), d=sumN(g,a=>a.desistente), i=sumN(g,a=>a.inadimplente&&!a.desistente), inr=sumN(g,a=>a.inadimplente&&!a.desistente&&!a.rematriculado); return {s,tot,rem:r,des:d,inad:i,inadNR:inr,pend:tot-r-d,ret:ratio(r,tot)}; });
+  const nL=sumN(L), st=s=>sumN(L,l=>l.status===s); const ef=st('Matrícula efetivada'), fe=st('Fechando'), an=st('Em análise'), it=st('Interesse'), de=st('Desistente');
+  const atend=sumN(L,l=>l.atendimento_realizado), visit=sumN(L,l=>l.visita_realizada), prop=sumN(L,l=>l.proposta_enviada);
+  const atendentes=[...ATEND,''].map(a=>{ const g=L.filter(l=>(l.atendente||'')===a); const n=sumN(g), e=sumN(g,l=>l.status==='Matrícula efetivada'), d=sumN(g,l=>l.status==='Desistente'); return {a:a||'Sem atendente', n, ef:e, de:d, conv:ratio(e,n)}; }).filter(x=>x.n>0);
+  const meses=[...new Set(L.map(l=>l.mes).filter(Boolean))].sort().map(m=>{ const g=L.filter(l=>l.mes===m); return {m, n:sumN(g), ef:sumN(g,l=>l.status==='Matrícula efetivada')}; });
+  const porTurmaLead=SERIES.map(s=>{ const g=L.filter(l=>l.turma_interesse===s); const n=sumN(g); return {s, n, ef:sumN(g,l=>l.status==='Matrícula efetivada'), fe:sumN(g,l=>l.status==='Fechando'), an:sumN(g,l=>l.status==='Em análise'), it:sumN(g,l=>l.status==='Interesse'), de:sumN(g,l=>l.status==='Desistente')}; }).filter(r=>r.n>0);
+  const conf=sumN(T), remT=sumN(T,t=>t.origem==='Rematrícula'), novT=sumN(T,t=>t.origem==='Novato'), docs=sumN(T,t=>t.docs_ok);
+  const vg=s=>{ const v=(U.vagas||{})[s]; return (v===null||v===undefined||v==='')?null:Number(v); };
+  const ocup=SERIES.map(s=>{ const g=T.filter(t=>t.serie===s); const c=sumN(g), r=sumN(g,t=>t.origem==='Rematrícula'), nv=sumN(g,t=>t.origem==='Novato'); const fch=sumN(L,l=>l.turma_interesse===s&&l.status==='Fechando'); const v=vg(s); return {s, conf:c, rem:r, nov:nv, fech:fch, vagas:v, rest:v===null?null:v-c, taxa:v?c/v:null}; });
+  const comV=ocup.filter(o=>o.vagas!==null); const totVagas=comV.length?comV.reduce((a,o)=>a+o.vagas,0):null; const confV=comV.reduce((a,o)=>a+o.conf,0);
+  const nR=sumN(R), quit=sumN(R,r=>r.situacao==='Quitado');
+  return { aptos,rem,des,inad,inadNR,pend, retencao:ratio(rem,aptos), evasao:ratio(des,aptos), inadimplencia:ratio(inad,aptos), porSerie,
+    nL,ef,fe,an,it,de, ativos:nL-ef-de, conv:ratio(ef,nL), convDec:ratio(ef,ef+de), desistLeads:ratio(de,nL), atend,visit,prop, atendentes, meses, porTurmaLead,
+    conf,remT,novT,docs, docsTaxa:ratio(docs,conf), ocup, totVagas, confV, ocupacao: totVagas?confV/totVagas:null, vagasRest: totVagas===null?null:Math.max(totVagas-confV,0), semVagas: ocup.filter(o=>o.vagas===null).length,
+    nR,quit, regulariz:ratio(quit,nR), dias_fech:(U.dias_fech===undefined||U.dias_fech===null)?null:Number(U.dias_fech), parados:Number(U.parados)||0 };
+}
+// --- peças gráficas (SVG/CSS puros) ---
+function ring(p,color,txt){ const r=40,c=2*Math.PI*r, v=Math.max(0,Math.min(1,p||0)); return `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="none" stroke="${IC.line}" stroke-width="11"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c*(1-v)).toFixed(2)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="21" fill="${IC.graf}">${txt}</text></svg>`; }
+function donut(parts,center){ const tot=parts.reduce((a,p)=>a+p.n,0); const r=36,c=2*Math.PI*r; let off=0;
+  const segs=parts.filter(p=>p.n>0).map(p=>{ const len=c*p.n/tot; const s=`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${p.color}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(c-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 50 50)"><title>${esc(p.label)}: ${p.n} (${Math.round(p.n/tot*100)}%)</title></circle>`; off+=len; return s; }).join('');
+  return `<div class="donut"><svg viewBox="0 0 100 100">${tot?segs:`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${IC.line}" stroke-width="20"/>`}<text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="${IC.graf}">${center??tot}</text></svg><div class="dl">${parts.map(p=>`<span><i style="background:${p.color}"></i>${esc(p.label)} <b>${p.n}</b> <small>${tot?Math.round(p.n/tot*100):0}%</small></span>`).join('')}</div></div>`; }
+function sbar(parts,total,over){ return `<div class="sb">${over?'<i class="over" style="width:100%"></i>':parts.filter(p=>p[1]>0).map(([c,n,t])=>`<i style="width:${total?n/total*100:0}%;background:${c}" title="${esc(t||'')}: ${n}"></i>`).join('')}</div>`; }
+function brow(label,sub,bar,val){ return `<div class="brow"><div class="bl"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</div>${bar}<div class="bv">${val}</div></div>`; }
+const lgd=items=>`<div class="lg">${items.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>`;
+function cols(rows){
+  if(!rows.length) return '<div class="empty">Sem leads registrados.</div>';
+  const n=rows.length, cw=n>8?44:64, W=n*cw, H=176, top=22, base=138, max=Math.max(...rows.map(r=>r.n),1);
+  const h=v=>v/max*(base-top);
+  const mm=m=>{ const [y,mo]=m.split('-'); return ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+mo-1]+'/'+y.slice(2); };
+  return `<svg class="cols" viewBox="0 0 ${W} ${H}" style="max-width:${Math.max(W,320)}px">${rows.map((r,i)=>{ const x=i*cw+cw*0.18, bw=cw*0.64; return `<rect x="${x}" y="${(base-h(r.n)).toFixed(1)}" width="${bw}" height="${h(r.n).toFixed(1)}" rx="4" fill="${IC.t2}"><title>${mm(r.m)}: ${r.n} leads</title></rect><rect x="${x}" y="${(base-h(r.ef)).toFixed(1)}" width="${bw}" height="${h(r.ef).toFixed(1)}" rx="4" fill="${IC.ok}"><title>${mm(r.m)}: ${r.ef} efetivadas</title></rect><text x="${x+bw/2}" y="${(base-h(r.n)-6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" font-family="Nunito,sans-serif" fill="${IC.graf}">${r.n}</text><text x="${x+bw/2}" y="${base+16}" text-anchor="middle" font-size="10.5" fill="#7B756B" font-weight="600">${mm(r.m)}</text><text x="${x+bw/2}" y="${base+30}" text-anchor="middle" font-size="10" fill="${IC.ok}" font-weight="700">${r.ef} ef.</text>`; }).join('')}</svg>`;
+}
+// --- aba ---
+function renderInd(){
+  const M=calcMetrics(unitFromState());
+  $('#ind-upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+  const kpi=(p,color,lbl,sub,tip)=>`<div class="kpi" title="${esc(tip)}">${ring(p,color,pc(p))}<div><div class="kl">${lbl}</div><div class="ks">${sub}</div></div></div>`;
+  $('#ind-kpis').innerHTML =
+    kpi(M.retencao,IC.ok,'Taxa de retenção',`<b>${M.rem}</b> de ${M.aptos} aptos já rematricularam<br>${M.pend} ainda pendente${M.pend===1?'':'s'}`,'Retenção = rematriculados ÷ alunos aptos à rematrícula (lista de 2026, sem a 3ª série)')
+   +kpi(M.inadimplencia,IC.bad,'Inadimplência',`<b>${M.inad}</b> de ${M.aptos} alunos inadimplentes<br>${M.inadNR} sem rematrícula`,'Inadimplência = alunos marcados como inadimplentes (não desistentes) ÷ alunos aptos')
+   +kpi(M.evasao,IC.g,'Taxa de evasão',`<b>${M.des}</b> desistente${M.des===1?'':'s'} de ${M.aptos} alunos`,'Evasão = desistentes ÷ alunos aptos à rematrícula')
+   +kpi(M.conv,IC.m,'Conversão de leads',`<b>${M.ef}</b> efetivada${M.ef===1?'':'s'} de ${M.nL} leads<br>${M.ativos} em andamento`,'Conversão = matrículas efetivadas ÷ total de leads registrados')
+   +kpi(M.ocupacao,IC.t,'Ocupação 2027',M.totVagas===null?`<b>${M.conf}</b> confirmados<br>defina as vagas em “Gerar Relatório”`:`<b>${M.confV}</b> de ${M.totVagas} vagas ocupadas<br>${M.vagasRest} vaga${M.vagasRest===1?'':'s'} restante${M.vagasRest===1?'':'s'}${M.semVagas?` · ${M.semVagas} turma${M.semVagas===1?'':'s'} sem vagas definidas`:''}`,'Ocupação = alunos confirmados para 2027 (rematriculados + novatos) ÷ vagas definidas em “Gerar Relatório”');
+  const P=[];
+  // 1. rematrícula por turma
+  P.push(`<div class="panel"><h3>Rematrícula por turma de 2027 <small>${M.aptos} alunos aptos</small></h3>${lgd([[IC.ok,'Rematriculados'],[IC.bad,'Inadimplentes sem rematrícula'],[IC.wait,'Pendentes'],[IC.g,'Desistentes']])}
+    ${M.porSerie.map(r=>brow(r.s+' · 2027', r.tot+' alunos', sbar([[IC.ok,r.rem,'Rematriculados'],[IC.bad,r.inadNR,'Inadimplentes sem rematrícula'],[IC.wait,r.pend-r.inadNR,'Pendentes'],[IC.g,r.des,'Desistentes']],r.tot), `<b>${pc(r.ret)}</b> retidos<br>inad. ${pc(ratio(r.inad,r.tot))} · evasão ${pc(ratio(r.des,r.tot))}`)).join('')||'<div class="empty">Sem alunos na lista.</div>'}</div>`);
+  // 2. funil de novas matrículas
+  const fun=[['Contatos registrados',M.nL,IC.m],['Atendimentos realizados',M.atend,IC.t],['Visitaram a escola',M.visit,IC.t2],['Proposta enviada',M.prop,IC.wait],['Matrículas efetivadas',M.ef,IC.ok]];
+  P.push(`<div class="panel"><h3 class="m">Funil de novas matrículas <small>conversão ${pc(M.conv)}</small></h3>
+    ${fun.map(([l,n,c])=>brow(l,'',sbar([[c,n,l]],M.nL),`<b>${n}</b> · ${pc(ratio(n,M.nL))}`)).join('')}
+    <div class="mini"><div><div class="v">${pc(M.convDec)}</div><div class="l">conversão entre decididos<br>(efetivadas ÷ efetivadas + desistentes)</div></div><div><div class="v">${pc(M.desistLeads)}</div><div class="l">desistência de leads</div></div><div><div class="v">${M.parados}</div><div class="l">leads parados há 14+ dias</div></div><div><div class="v">${M.dias_fech===null?'—':Math.round(M.dias_fech)+' d'}</div><div class="l">tempo médio do 1º contato até fechar</div></div></div></div>`);
+  // 3. leads por andamento + por atendente
+  P.push(`<div class="panel"><h3 class="m">Leads por andamento <small>${M.nL} leads</small></h3>${donut([{label:'Matrícula efetivada',n:M.ef,color:IC.ok},{label:'Fechando',n:M.fe,color:IC.t},{label:'Em análise',n:M.an,color:IC.wait},{label:'Interesse',n:M.it,color:IC.m},{label:'Desistente',n:M.de,color:IC.g}])}
+    <h3 class="m" style="margin-top:14px">Conversão por atendente</h3>
+    ${M.atendentes.map(a=>brow(a.a, a.n+' lead'+(a.n===1?'':'s'), sbar([[IC.ok,a.ef,'Efetivadas'],[IC.g,a.de,'Desistentes'],[IC.wait,a.n-a.ef-a.de,'Em andamento']],a.n), `<b>${pc(a.conv)}</b> · ${a.ef}/${a.n}`)).join('')||'<div class="empty">Sem leads.</div>'}</div>`);
+  // 4. leads por mês
+  P.push(`<div class="panel"><h3 class="m">Leads por mês do 1º contato <small>barra clara = leads · verde = efetivadas</small></h3>${cols(M.meses)}
+    <h3 class="m" style="margin-top:14px">Leads por turma de interesse</h3>${lgd([[IC.ok,'Efetivada'],[IC.t,'Fechando'],[IC.wait,'Em análise'],[IC.m,'Interesse'],[IC.g,'Desistente']])}
+    ${M.porTurmaLead.map(r=>brow(r.s,r.n+' lead'+(r.n===1?'':'s'),sbar([[IC.ok,r.ef,'Efetivada'],[IC.t,r.fe,'Fechando'],[IC.wait,r.an,'Em análise'],[IC.m,r.it,'Interesse'],[IC.g,r.de,'Desistente']],r.n),`<b>${pc(ratio(r.ef,r.n))}</b> · ${r.ef}/${r.n}`)).join('')}</div>`);
+  // 5. ocupação por turma
+  P.push(`<div class="panel"><h3 class="y">Ocupação das turmas de 2027 <small>${M.totVagas===null?'defina as vagas em “Gerar Relatório”':M.confV+' de '+M.totVagas+' vagas'}</small></h3>${lgd([[IC.ok,'Rematriculados'],[IC.ok2,'Novatos efetivados'],[IC.t2,'Fechando (potencial)']])}
+    ${M.ocup.map(o=>{ const base=o.vagas||Math.max(o.conf+o.fech,1); const over=o.vagas!==null&&o.conf>o.vagas;
+      return brow(o.s+' · 2027', o.vagas===null?'vagas não definidas':o.vagas+' vagas', sbar([[IC.ok,o.rem,'Rematriculados'],[IC.ok2,o.nov,'Novatos'],[IC.t2,o.fech,'Fechando']],base,over), o.vagas===null?`<b>${o.conf}</b> confirmados`:`<b>${pc(o.taxa)}</b> · ${o.conf}/${o.vagas}<br>${o.rest>=0?o.rest+' vaga'+(o.rest===1?'':'s')+' restante'+(o.rest===1?'':'s'):'<span style="color:#9B2C22">'+(-o.rest)+' acima da capacidade</span>'}`); }).join('')}</div>`);
+  // 6. composição 2027 + documentação + financeiro
+  P.push(`<div class="panel"><h3 class="ok">Composição das turmas de 2027 <small>${M.conf} confirmados</small></h3>${donut([{label:'Rematriculados',n:M.remT,color:IC.ok},{label:'Novatos',n:M.novT,color:IC.ok2}])}
+    <div class="mini"><div><div class="v">${pc(M.docsTaxa)}</div><div class="l">documentação completa (4/4)<br>${M.docs} de ${M.conf} alunos</div></div><div><div class="v">${M.conf-M.docs}</div><div class="l">alunos com documento pendente</div></div><div><div class="v">${pc(M.regulariz)}</div><div class="l">renegociações quitadas<br>${M.quit} de ${M.nR}</div></div><div><div class="v">${M.fe}</div><div class="l">leads “fechando” (potencial de ${M.conf+M.fe} alunos)</div></div></div></div>`);
+  $('#ind-panels').innerHTML=P.join('');
+  renderCmp();
+}
+function renderCmp(){
+  const box=$('#ind-cmp'); box.hidden=!S.cmpOn;
+  const btn=$('#ind-cmp-btn'); btn.textContent=S.cmpOn?'Ocultar comparativo':'Comparar Sul × Bessa'; btn.classList.toggle('t',S.cmpOn); btn.classList.toggle('g',!S.cmpOn);
+  if(!S.cmpOn) return;
+  if(!S.cmp||!S.cmp.sul||!S.cmp.bessa){ box.innerHTML='<h3 class="g">Comparativo Sul × Bessa</h3><p class="muted" style="margin:0">Comparativo indisponível no momento (sem resposta do servidor). Ele tenta de novo a cada minuto.</p>'; return; }
+  const U=[{k:'sul',nm:'Sul',c:IC.t},{k:'bessa',nm:'Bessa',c:IC.m}].map(u=>({...u, M:calcMetrics(S.cmp[u.k])}));
+  const rate=(lbl,sub,key,sm)=>`<div class="cmp-row"><div class="bl"><b>${lbl}</b><small>${sub}</small></div><div class="cmp-bars">${U.map(u=>{ const v=u.M[key]; return `<div class="cmp-bar"><span class="u ${u.k===UNIDADE?'me':''}">${u.nm}</span><div class="sb"><i style="width:${v===null?0:Math.min(v,1)*100}%;background:${u.c}"></i></div><div class="bv"><b>${pc(v)}</b> <span>${sm(u.M)}</span></div></div>`; }).join('')}</div></div>`;
+  box.innerHTML = `<h3 class="g">Comparativo Sul × Bessa <small>resumo de ${fmtDT(S.cmp.gerado_em)}</small></h3>
+   ${rate('Taxa de retenção','rematriculados ÷ aptos','retencao',M=>`${M.rem}/${M.aptos}`)}
+   ${rate('Inadimplência','inadimplentes ÷ aptos','inadimplencia',M=>`${M.inad}/${M.aptos}`)}
+   ${rate('Taxa de evasão','desistentes ÷ aptos','evasao',M=>`${M.des}/${M.aptos}`)}
+   ${rate('Conversão de leads','efetivadas ÷ leads','conv',M=>`${M.ef}/${M.nL}`)}
+   ${rate('Conversão entre decididos','efetivadas ÷ (efetivadas + desistentes)','convDec',M=>`${M.ef}/${M.ef+M.de}`)}
+   ${rate('Ocupação 2027','confirmados ÷ vagas definidas','ocupacao',M=>M.totVagas===null?`${M.conf} conf. · sem vagas`:`${M.confV}/${M.totVagas}`)}
+   ${rate('Documentação completa','alunos de 2027 com 4/4 documentos','docsTaxa',M=>`${M.docs}/${M.conf}`)}
+   ${rate('Regularização financeira','renegociações quitadas','regulariz',M=>`${M.quit}/${M.nR}`)}
+   <div class="mini c5">${U.map(u=>`<div><div class="v" style="color:${u.c}">${u.M.conf}</div><div class="l">${u.nm} · confirmados 2027<br>${u.M.remT} rem. + ${u.M.novT} novatos</div></div><div><div class="v" style="color:${u.c}">${u.M.pend}</div><div class="l">${u.nm} · rematrículas pendentes</div></div><div><div class="v" style="color:${u.c}">${u.M.ativos}</div><div class="l">${u.nm} · leads em andamento</div></div><div><div class="v" style="color:${u.c}">${u.M.parados}</div><div class="l">${u.nm} · leads parados 14+ dias</div></div><div><div class="v" style="color:${u.c}">${u.M.dias_fech===null?'—':Math.round(u.M.dias_fech)+' d'}</div><div class="l">${u.nm} · tempo médio até fechar</div></div>`).join('')}</div>
+   <p class="note">O comparativo usa um resumo estatístico das duas unidades (apenas contagens, sem nomes de alunos), atualizado junto com o CRM a cada minuto.</p>`;
+}
 
 // ===================== RELATÓRIO (PDF) =====================
 const UNIDADE_NOME = document.querySelector('.top .ttl small').textContent.split('·')[0].trim();
