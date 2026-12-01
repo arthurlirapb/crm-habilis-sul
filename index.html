@@ -491,7 +491,7 @@ const ATEND = ['Graça','Plácido','Arthur'];
 const RENEG = ['Pendente','Em negociação','Acordo firmado','Quitado'];
 const RENEG_CLS = {'Pendente':'r-pendente','Em negociação':'r-negociacao','Acordo firmado':'r-acordo','Quitado':'r-quitado'};
 
-const S = { user:null, alunos:[], leads:[], turmas:[], reneg:[], vagas:{}, tab:'rem', tmSerie:'', dirty:false, cmp:null, cmpOn:false };
+const S = { user:null, alunos:[], todos:[], leads:[], turmas:[], reneg:[], vagas:{}, tab:'rem', tmSerie:'', dirty:false, cmp:null, cmpOn:false };
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -589,7 +589,8 @@ async function loadAll(){
   const err = a.error||l.error||t.error||r.error;
   if(err){ if(/JWT|token|expired|session|401/i.test(err.message)){ clearLocalSession(); showLogin('Sua sessão expirou. Entre novamente.'); } else toast('Erro ao carregar: '+err.message, true); return; }
   const byNome = (x,y)=>x.nome.localeCompare(y.nome,'pt-BR');
-  S.alunos = a.data.sort((x,y)=>serieIdx(x.serie_2026)-serieIdx(y.serie_2026) || byNome(x,y));
+  S.todos = a.data.sort((x,y)=>serieIdx(x.serie_2026)-serieIdx(y.serie_2026) || byNome(x,y));
+  S.alunos = S.todos.filter(x=>!x.concluinte); // concluintes (3ª série) ficam fora da rematrícula
   S.leads = l.data.sort((x,y)=>new Date(y.primeiro_contato)-new Date(x.primeiro_contato));
   S.turmas = t.data.sort((x,y)=>serieIdx(x.serie)-serieIdx(y.serie) || byNome(x,y));
   S.reneg = r.data;
@@ -801,7 +802,7 @@ function renderTurmas(){
 
 // ---------- Renegociação ----------
 function renderReneg(){
-  const R=S.reneg.map(r=>({...r, aluno:S.alunos.find(a=>a.id===r.aluno_id)})).filter(r=>r.aluno).sort((x,y)=>RENEG.indexOf(x.situacao)-RENEG.indexOf(y.situacao)||x.aluno.nome.localeCompare(y.aluno.nome,'pt-BR'));
+  const R=S.reneg.map(r=>({...r, aluno:S.todos.find(a=>a.id===r.aluno_id)})).filter(r=>r.aluno).sort((x,y)=>RENEG.indexOf(x.situacao)-RENEG.indexOf(y.situacao)||x.aluno.nome.localeCompare(y.aluno.nome,'pt-BR'));
   const c=s=>R.filter(r=>r.situacao===s).length;
   const total=R.filter(r=>r.situacao!=='Quitado').reduce((s,r)=>s+(Number(r.valor_devido)||0),0);
   const brl=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -820,7 +821,7 @@ function renderReneg(){
     html+=`<tr data-id="${r.aluno_id}" data-key="aluno_id">
       <td class="name">${esc(a.nome)}</td><td class="num muted">${a.matricula}</td><td>${a.serie_2026}</td>
       <td class="dt">${a.inadimplente?fmtDT(a.inadimplente_em):'<span class="badge b-ok">Regularizado</span>'}</td>
-      <td>${a.rematriculado?'<span class="badge b-ok">Rematriculado</span>':'<span class="badge b-wait">Aguardando</span>'}</td>
+      <td>${a.concluinte?'<span class="badge b-g" title="3ª série de 2026 — não entra na rematrícula">Concluinte · 3ª série</span>':(a.rematriculado?'<span class="badge b-ok">Rematriculado</span>':'<span class="badge b-wait">Aguardando</span>')}</td>
       <td>${r.parcelas_atraso!=null?`<details class="tit"><summary><b>${r.parcelas_atraso}</b> parcela${r.parcelas_atraso===1?'':'s'}${r.vencimento_mais_antigo?` <span class="muted">desde ${fmtMA(r.vencimento_mais_antigo)}</span>`:''}</summary><ul>${(r.titulos_atraso||[]).map(t=>`<li>${mesBR(t.v)} · ${esc(t.s)}${t.p&&t.p!=='TAXA'?' ('+esc(t.p)+'/12)':''} · <b>${brl(t.vr)}</b> <span class="muted">(${brl(t.vs)})</span></li>`).join('')}</ul></details>`:'<span class="muted">—</span>'}</td>
       <td class="fin">${r.valor_atraso!=null?`<b>${brl(r.valor_atraso)}</b><div class="sug">nominal ${brl(r.valor_atraso_nominal)} · total em aberto ${brl(r.total_aberto)}</div>`:'<span class="muted">—</span>'}</td>
       <td><select class="cell st ${RENEG_CLS[r.situacao]||''}" data-f="situacao">${opt(RENEG,r.situacao)}</select></td>
@@ -858,7 +859,7 @@ function unitFromState(){
   const ativos=S.leads.filter(l=>l.status!=='Matrícula efetivada'&&l.status!=='Desistente');
   const fech=S.leads.filter(l=>l.fechada_em&&l.primeiro_contato).map(l=>(new Date(l.fechada_em)-new Date(l.primeiro_contato))/86400000).filter(d=>d>=0);
   return {
-    alunos: S.alunos.map(a=>({serie_2026:a.serie_2026, serie_2027:a.serie_2027, rematriculado:!!a.rematriculado, inadimplente:!!a.inadimplente, desistente:!!a.desistente, n:1})),
+    alunos: S.todos.map(a=>({serie_2026:a.serie_2026, serie_2027:a.serie_2027, rematriculado:!!a.rematriculado, inadimplente:!!a.inadimplente, desistente:!!a.desistente, concluinte:!!a.concluinte, n:1})),
     leads: S.leads.map(l=>({turma_interesse:l.turma_interesse, status:l.status, atendente:l.atendente||'', atendimento_realizado:!!l.atendimento_realizado, visita_realizada:!!l.visita_realizada, proposta_enviada:!!l.proposta_enviada, mes:toLocalInput(l.primeiro_contato).slice(0,7), n:1})),
     turmas: S.turmas.map(t=>({serie:t.serie, origem:t.origem, docs_ok:docsOk(t)===4, n:1})),
     reneg: S.reneg.map(r=>({situacao:r.situacao, n:1})),
@@ -869,7 +870,8 @@ function unitFromState(){
 }
 function calcMetrics(U){
   const A=U.alunos||[], L=U.leads||[], T=U.turmas||[], R=U.reneg||[];
-  const aptos=sumN(A), rem=sumN(A,a=>a.rematriculado), des=sumN(A,a=>a.desistente), inad=sumN(A,a=>a.inadimplente&&!a.desistente), inadNR=sumN(A,a=>a.inadimplente&&!a.desistente&&!a.rematriculado), pend=aptos-rem-des;
+  const total=sumN(A), aptos=sumN(A,a=>!a.concluinte), rem=sumN(A,a=>a.rematriculado&&!a.concluinte), des=sumN(A,a=>a.desistente&&!a.concluinte), inad=sumN(A,a=>a.inadimplente&&!a.desistente), inadNR=sumN(A,a=>a.inadimplente&&!a.desistente&&!a.rematriculado&&!a.concluinte), pend=aptos-rem-des;
+  const porTurmaInad=SERIES.map(s=>{ const g=A.filter(a=>a.serie_2026===s); const tot=sumN(g), i=sumN(g,a=>a.inadimplente&&!a.desistente); return {s, tot, inad:i, taxa:ratio(i,tot)}; }).filter(r=>r.tot>0);
   const porSerie=SERIES.filter(s=>A.some(a=>a.serie_2027===s)).map(s=>{ const g=A.filter(a=>a.serie_2027===s); const tot=sumN(g), r=sumN(g,a=>a.rematriculado), d=sumN(g,a=>a.desistente), i=sumN(g,a=>a.inadimplente&&!a.desistente), inr=sumN(g,a=>a.inadimplente&&!a.desistente&&!a.rematriculado); return {s,tot,rem:r,des:d,inad:i,inadNR:inr,pend:tot-r-d,ret:ratio(r,tot)}; });
   const nL=sumN(L), st=s=>sumN(L,l=>l.status===s); const ef=st('Matrícula efetivada'), fe=st('Fechando'), an=st('Em análise'), it=st('Interesse'), de=st('Desistente');
   const atend=sumN(L,l=>l.atendimento_realizado), visit=sumN(L,l=>l.visita_realizada), prop=sumN(L,l=>l.proposta_enviada);
@@ -881,7 +883,7 @@ function calcMetrics(U){
   const ocup=SERIES.map(s=>{ const g=T.filter(t=>t.serie===s); const c=sumN(g), r=sumN(g,t=>t.origem==='Rematrícula'), nv=sumN(g,t=>t.origem==='Novato'); const fch=sumN(L,l=>l.turma_interesse===s&&l.status==='Fechando'); const v=vg(s); return {s, conf:c, rem:r, nov:nv, fech:fch, vagas:v, rest:v===null?null:v-c, taxa:v?c/v:null}; });
   const comV=ocup.filter(o=>o.vagas!==null); const totVagas=comV.length?comV.reduce((a,o)=>a+o.vagas,0):null; const confV=comV.reduce((a,o)=>a+o.conf,0);
   const nR=sumN(R), quit=sumN(R,r=>r.situacao==='Quitado');
-  return { aptos,rem,des,inad,inadNR,pend, retencao:ratio(rem,aptos), evasao:ratio(des,aptos), inadimplencia:ratio(inad,aptos), porSerie,
+  return { total,aptos,rem,des,inad,inadNR,pend, retencao:ratio(rem,aptos), evasao:ratio(des,aptos), inadimplencia:ratio(inad,total), porSerie, porTurmaInad,
     nL,ef,fe,an,it,de, ativos:nL-ef-de, conv:ratio(ef,nL), convDec:ratio(ef,ef+de), desistLeads:ratio(de,nL), atend,visit,prop, atendentes, meses, porTurmaLead,
     conf,remT,novT,docs, docsTaxa:ratio(docs,conf), ocup, totVagas, confV, ocupacao: totVagas?confV/totVagas:null, vagasRest: totVagas===null?null:Math.max(totVagas-confV,0), semVagas: ocup.filter(o=>o.vagas===null).length,
     nR,quit, regulariz:ratio(quit,nR), dias_fech:(U.dias_fech===undefined||U.dias_fech===null)?null:Number(U.dias_fech), parados:Number(U.parados)||0 };
@@ -908,7 +910,7 @@ function renderInd(){
   const kpi=(p,color,lbl,sub,tip)=>`<div class="kpi" title="${esc(tip)}">${ring(p,color,pc(p))}<div><div class="kl">${lbl}</div><div class="ks">${sub}</div></div></div>`;
   $('#ind-kpis').innerHTML =
     kpi(M.retencao,IC.ok,'Taxa de retenção',`<b>${M.rem}</b> de ${M.aptos} aptos já rematricularam<br>${M.pend} ainda pendente${M.pend===1?'':'s'}`,'Retenção = rematriculados ÷ alunos aptos à rematrícula (lista de 2026, sem a 3ª série)')
-   +kpi(M.inadimplencia,IC.bad,'Inadimplência',`<b>${M.inad}</b> de ${M.aptos} alunos inadimplentes<br>${M.inadNR} sem rematrícula`,'Inadimplência = alunos marcados como inadimplentes (não desistentes) ÷ alunos aptos')
+   +kpi(M.inadimplencia,IC.bad,'Inadimplência',`<b>${M.inad}</b> de ${M.total} alunos inadimplentes<br>${M.inadNR} sem rematrícula · inclui a 3ª série`,'Inadimplência = alunos marcados como inadimplentes (não desistentes) ÷ todos os alunos de 2026, incluindo a 3ª série (concluintes)')
    +kpi(M.evasao,IC.g,'Taxa de evasão',`<b>${M.des}</b> desistente${M.des===1?'':'s'} de ${M.aptos} alunos`,'Evasão = desistentes ÷ alunos aptos à rematrícula')
    +kpi(M.conv,IC.m,'Conversão de leads',`<b>${M.ef}</b> efetivada${M.ef===1?'':'s'} de ${M.nL} leads<br>${M.ativos} em andamento`,'Conversão = matrículas efetivadas ÷ total de leads registrados')
    +kpi(M.ocupacao,IC.t,'Ocupação 2027',M.totVagas===null?`<b>${M.conf}</b> confirmados<br>defina as vagas em “Gerar Relatório”`:`<b>${M.confV}</b> de ${M.totVagas} vagas ocupadas<br>${M.vagasRest} vaga${M.vagasRest===1?'':'s'} restante${M.vagasRest===1?'':'s'}${M.semVagas?` · ${M.semVagas} turma${M.semVagas===1?'':'s'} sem vagas definidas`:''}`,'Ocupação = alunos confirmados para 2027 (rematriculados + novatos) ÷ vagas definidas em “Gerar Relatório”');
@@ -916,6 +918,12 @@ function renderInd(){
   // 1. rematrícula por turma
   P.push(`<div class="panel"><h3>Rematrícula por turma de 2027 <small>${M.aptos} alunos aptos</small></h3>${lgd([[IC.ok,'Rematriculados'],[IC.bad,'Inadimplentes sem rematrícula'],[IC.wait,'Pendentes'],[IC.g,'Desistentes']])}
     ${M.porSerie.map(r=>brow(r.s+' · 2027', r.tot+' alunos', sbar([[IC.ok,r.rem,'Rematriculados'],[IC.bad,r.inadNR,'Inadimplentes sem rematrícula'],[IC.wait,r.pend-r.inadNR,'Pendentes'],[IC.g,r.des,'Desistentes']],r.tot), `<b>${pc(r.ret)}</b> retidos<br>inad. ${pc(ratio(r.inad,r.tot))} · evasão ${pc(ratio(r.des,r.tot))}`)).join('')||'<div class="empty">Sem alunos na lista.</div>'}</div>`);
+  // 1b. inadimplência por turma de 2026
+  const atrSerie={}; S.reneg.filter(r=>r.situacao!=='Quitado').forEach(r=>{ const a=S.todos.find(x=>x.id===r.aluno_id); if(a) atrSerie[a.serie_2026]=(atrSerie[a.serie_2026]||0)+(Number(r.valor_atraso)||0); });
+  const fmtBRL=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  P.push(`<div class="panel"><h3 class="r">Inadimplência por turma de 2026 <small>${M.inad} de ${M.total} alunos · ${pc(M.inadimplencia)}</small></h3>${lgd([[IC.bad,'Inadimplentes'],[IC.line,'Em dia']])}
+    ${M.porTurmaInad.map(r=>brow(r.s+(r.s==='3ª série'?' · concluintes':''), r.tot+' alunos', sbar([[IC.bad,r.inad,'Inadimplentes']],r.tot), `<b>${pc(r.taxa)}</b> · ${r.inad}/${r.tot}<br>${fmtBRL(atrSerie[r.s]||0)} em atraso`)).join('')}
+    <p class="note">Valor em atraso conforme o ActiveSoft (títulos vencidos, com juros e multa), somado por turma, sem os quitados.</p></div>`);
   // 2. funil de novas matrículas
   const fun=[['Contatos registrados',M.nL,IC.m],['Atendimentos realizados',M.atend,IC.t],['Visitaram a escola',M.visit,IC.t2],['Proposta enviada',M.prop,IC.wait],['Matrículas efetivadas',M.ef,IC.ok]];
   P.push(`<div class="panel"><h3 class="m">Funil de novas matrículas <small>conversão ${pc(M.conv)}</small></h3>
@@ -978,6 +986,7 @@ function relatorioHTML(){
     const des=g.filter(a=>a.desistente).length, inadNR=g.filter(a=>a.inadimplente&&!a.rematriculado&&!a.desistente).length, pend=g.filter(a=>!a.rematriculado&&!a.inadimplente&&!a.desistente).length;
     return {s, tot, rem, inad, inadNR, pend, des};
   });
+  const totAll=S.todos.length, totInadAll=S.todos.filter(a=>a.inadimplente&&!a.desistente).length;
   const totA=A.length, totRem=A.filter(a=>a.rematriculado).length, totInad=A.filter(a=>a.inadimplente).length, totDes=A.filter(a=>a.desistente).length, totInadNR=A.filter(a=>a.inadimplente&&!a.rematriculado&&!a.desistente).length, totPend=A.filter(a=>!a.rematriculado&&!a.inadimplente&&!a.desistente).length;
   const remRow = r => `<div class="row"><div><b>${r.s} · 2027</b><small>${r.tot} alunos ${origem2026(r.s)} de 2026</small></div>
     <div class="pb">${segs([['ok',r.rem],['bad',r.inadNR],['wait',r.pend],['g',r.des]],r.tot)}<span class="pct">${pct(r.rem,r.tot)}%</span></div>
@@ -1003,7 +1012,7 @@ function relatorioHTML(){
   <div class="hd"><img src="${LOGO}" alt="Habilis"><div><h1>Relatório de Matrículas 2027</h1><small>${esc(UNIDADE_NOME)} · Rematrículas, novas matrículas e lotação</small></div></div>
   <div class="stripe3"><i></i><i></i><i></i></div>
   <div class="gen"><div>Gerado em ${gen}</div><span>por ${esc(S.user.nome)} · dados ao vivo do CRM</span></div>
-  <div class="tiles">${tile(totA,'Alunos atuais (2026)','g')}${tile(totRem+' · '+pct(totRem,totA)+'%','Rematriculados','ok')}${tile(totPend,'Pendentes (sem inadimplência)','wait')}${tile(totInad+' · '+pct(totInad,totA)+'%','Inadimplentes · índice','bad')}${tile(totDes+' · '+pct(totDes,totA)+'%','Desistentes · índice','g')}</div>
+  <div class="tiles">${tile(totA,'Alunos atuais (2026)','g')}${tile(totRem+' · '+pct(totRem,totA)+'%','Rematriculados','ok')}${tile(totPend,'Pendentes (sem inadimplência)','wait')}${tile(totInadAll+' · '+pct(totInadAll,totAll)+'%','Inadimplentes · índice (inclui 3ª série)','bad')}${tile(totDes+' · '+pct(totDes,totA)+'%','Desistentes · índice','g')}</div>
   <div class="tiles">${tile(lt.n,'Leads registrados','m')}${tile(lt.ef,'Matrículas efetivadas','ok')}${tile(totConf,'Confirmados para 2027','t')}${tile(totVagas===null?'—':Math.max(totVagas-totConf,0),'Vagas restantes (total)','g')}</div>
   <div class="sec"><h2>1. Rematrículas por turma de 2027</h2>
   <div class="legend"><span class="badge b-ok">Rematriculado</span><span class="badge b-bad">Inadimplente sem rematrícula</span><span class="badge b-wait">Pendente</span><span class="badge b-g">Desistente</span></div>
