@@ -289,6 +289,7 @@ nav.tabs button.on[data-tab=ind]{color:#fff;background:var(--magenta);border-col
       <div class="user">
         <span class="who"><b id="uini"></b><span id="uname"></span></span>
         <button class="btn t sm" id="btnRel">Gerar Relatório</button>
+        <button class="btn m sm" id="btnReset" hidden title="Somente o administrador do CRM">Redefinir senha de usuário</button>
         <button class="btn g sm" id="btnPwd">Trocar senha</button>
         <button class="btn g sm" id="btnOut">Sair</button>
       </div>
@@ -422,6 +423,21 @@ nav.tabs button.on[data-tab=ind]{color:#fff;background:var(--magenta);border-col
   </form>
 </div>
 
+<!-- modal redefinir senha (admin) -->
+<div class="modal" id="mReset">
+  <form class="box" id="resetForm">
+    <div class="stripe"><i></i><i></i><i></i></div>
+    <div class="body">
+      <h2>Redefinir senha de um usuário</h2>
+      <p class="muted" style="margin:0">Use quando alguém da equipe perder o acesso. A pessoa entra com a senha nova e pode trocá-la depois em “Trocar senha”.</p>
+      <label class="f"><span>Usuário (login)</span><input class="inp" name="login" list="resetUsers" required autocomplete="off" placeholder="ex.: placido"><datalist id="resetUsers"></datalist></label>
+      <label class="f"><span>Nova senha (mín. 6 caracteres)</span><input class="inp" name="p1" type="text" minlength="6" required autocomplete="off" placeholder="anote para repassar à pessoa"></label>
+      <div class="err" id="rerr" hidden></div>
+      <div class="row-end"><button type="button" class="btn g" id="resetCancel">Cancelar</button><button class="btn m" type="submit">Redefinir senha</button></div>
+    </div>
+  </form>
+</div>
+
 <!-- modal relatório -->
 <div class="modal" id="mRel">
   <div class="box wide">
@@ -492,6 +508,9 @@ function fromLocalInput(v){ return v ? new Date(v+':00-03:00').toISOString() : n
 const serieIdx = s => SERIES.indexOf(s);
 const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const daysSince = ts => Math.floor((Date.now()-new Date(ts).getTime())/86400000);
+// padronização de nomes (Inicial Maiúscula) e telefones ((DDD) 99999-9999)
+function titulo(s){ let x=String(s||'').trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|[^\p{L}])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()); x=x.replace(/ (De|Da|Do|Das|Dos|E|Ou|Di|Del|Van|Von)(?= )/g,m=>m.toLowerCase()); return x; }
+function fone(s){ if(!s) return s; const parts=String(s).trim().split(/\s*[\/;,]\s*|\s+ou\s+|\s+e\s+/).filter(Boolean); return parts.map(p=>{ if(p.includes('@')) return p.trim(); let d=p.replace(/\D/g,''); if((d.length===12||d.length===13)&&d.startsWith('55')) d=d.slice(2); if(d.length===8&&/[6-9]/.test(d[0])) d='9'+d; if(d.length===8||d.length===9) d='83'+d; if(d.length===10&&/[6-9]/.test(d[2])) d=d.slice(0,2)+'9'+d.slice(2); if(d.length===11) return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`; if(d.length===10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`; return p.trim(); }).join(' / '); }
 
 let toastT; function toast(msg, err){ const t=$('#toast'); t.textContent=msg; t.className='on'+(err?' err':''); clearTimeout(toastT); toastT=setTimeout(()=>t.className='',err?4000:1600); }
 
@@ -517,6 +536,7 @@ function enter(user){
   const login = (user.email||'').split('@')[0];
   S.user = { nome: meta.nome || (login.charAt(0).toUpperCase()+login.slice(1)), login, id:user.id };
   $('#uname').textContent = S.user.nome; $('#uini').textContent = S.user.nome.charAt(0).toUpperCase();
+  $('#btnReset').hidden = S.user.login!=='arthur';
   $('#login').style.display='none'; $('#app').style.display='block';
   if(!S.built){ S.built=true; buildStatic(); subscribe(); setInterval(loadAll, 60000); }
   loadAll();
@@ -542,6 +562,16 @@ $('#pwdForm').addEventListener('submit', async e=>{
   const {error} = await sb.auth.updateUser({password:f.p1.value});
   if(error){ $('#perr').textContent='Não foi possível trocar: '+error.message; $('#perr').hidden=false; return; }
   $('#mPwd').classList.remove('on'); toast('Senha alterada');
+});
+// redefinir senha de outro usuário (somente arthur; a checagem definitiva é feita no banco)
+const USUARIOS = UNIDADE==='sul' ? ['berg','eduarda','graca','placido'] : ['berg','jucimara','lais','max','thiago'];
+$('#btnReset').addEventListener('click', ()=>{ const f=$('#resetForm'); f.reset(); $('#rerr').hidden=true; $('#resetUsers').innerHTML=USUARIOS.map(u=>`<option value="${u}">`).join(''); $('#mReset').classList.add('on'); f.login.focus(); });
+$('#resetCancel').addEventListener('click', ()=>$('#mReset').classList.remove('on'));
+$('#resetForm').addEventListener('submit', async e=>{
+  e.preventDefault(); const f=e.target; const login=f.login.value.trim().toLowerCase();
+  const {error} = await sb.rpc('crm_admin_redefinir_senha', {p_login:login, p_senha:f.p1.value});
+  if(error){ $('#rerr').textContent='Não foi possível redefinir: '+error.message; $('#rerr').hidden=false; return; }
+  $('#mReset').classList.remove('on'); toast('Senha de '+login+' redefinida ✓');
 });
 
 // ===================== DADOS =====================
@@ -584,7 +614,7 @@ async function upd(table, key, id, patch){
   scheduleLoad();
 }
 // evita re-render enquanto alguém digita numa célula
-function isEditing(){ const a=document.activeElement; return a && a.closest('main') && (a.tagName==='TEXTAREA' || (a.tagName==='INPUT' && !['checkbox'].includes(a.type))); }
+function isEditing(){ const a=document.activeElement; return a && a.closest('.tbl-wrap') && (a.tagName==='TEXTAREA' || (a.tagName==='INPUT' && !['checkbox'].includes(a.type))); }
 document.addEventListener('focusout', ()=>{ if(S.dirty){ S.dirty=false; setTimeout(render,50);} });
 
 // ===================== ESTRUTURA FIXA =====================
@@ -610,8 +640,8 @@ function buildStatic(){
   $('#leadForm').addEventListener('submit', async e=>{
     e.preventDefault(); const f=e.target;
     const row = {
-      turma_interesse:f.turma_interesse.value, nome_aluno:f.nome_aluno.value.trim(), nome_responsavel:f.nome_responsavel.value.trim()||null,
-      contato_responsavel:f.contato_responsavel.value.trim()||null, primeiro_contato:fromLocalInput(f.primeiro_contato.value),
+      turma_interesse:f.turma_interesse.value, nome_aluno:titulo(f.nome_aluno.value), nome_responsavel:titulo(f.nome_responsavel.value)||null,
+      contato_responsavel:fone(f.contato_responsavel.value.trim())||null, primeiro_contato:fromLocalInput(f.primeiro_contato.value),
       atendente:f.atendente.value||null, agendamento:f.agendamento.value==='true', data_agendamento:fromLocalInput(f.data_agendamento.value),
       historico:f.historico.value.trim()||null, status: f.agendamento.value==='true'?'Em análise':'Interesse',
       criado_por:S.user.nome, atualizado_por:S.user.nome };
@@ -640,6 +670,8 @@ function onCellChange(e){
   else if(el.type==='datetime-local') v = fromLocalInput(el.value);
   else if(el.dataset.bool) v = el.value==='true';
   else v = el.value===''?null:el.value;
+  if(v && (el.dataset.f==='nome_aluno'||el.dataset.f==='nome_responsavel')){ v=titulo(v); el.value=v; }
+  if(v && el.dataset.f==='contato_responsavel'){ v=fone(v); el.value=v; }
   if(el.dataset.f==='desistente'){ if(v){ el.checked=false; openDesistencia(tr.dataset.id); } else { upd(table, key, id, {desistente:false}); } return; }
   const patch={[el.dataset.f]:v};
   if(el.dataset.f==='rematriculado' && v) patch.rematriculado_por=S.user.nome;
